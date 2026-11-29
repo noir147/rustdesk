@@ -191,9 +191,13 @@ const double kTwoFingerScrollMinRatio = 1.7;
 const double kFingerScrollPxPerNotch = 14.0;
 // Custom build: Wake-on-LAN relay (always-on PC running scripts/ops/wol_relay.py).
 const String kOptionCustomWolRelay = "custom-wol-relay";
-// No default: the relay lives on a private network, so its address is entered
-// once in the WoL page rather than baked into this (public) repository.
+// No default: the relay lives on a private network, so its address is a stored
+// local option rather than baked into this (public) repository. The WoL page
+// that used to set it was removed in tv23; the stored value is kept.
 const String kDefaultWolRelay = "";
+// Custom build: 接続先のホスト名 → 中継の対象名の対応（JSON）。自動 WoL が
+// 毎回遅い /targets を引かずに済むよう、一度分かった対応を覚えておく。
+const String kOptionCustomWolTargets = "custom-wol-targets";
 // Custom build: keep the remote view in place when the soft keyboard opens
 // (no canvas resize / re-centering on the cursor).
 // "enable-" prefix: RustDesk treats these as default ON (option2bool).

@@ -2602,14 +2602,15 @@ connect(BuildContext context, String id,
     } catch (_) {}
   }
   id = id.replaceAll(' ', '');
-  // Custom build: wake the peer if the relay says it is asleep. Fire and
-  // forget -- the connection attempt goes ahead regardless, and this does
-  // nothing when the peer is already up or the relay has never seen it.
-  if (isMobile && !isFileTransfer && !isViewCamera && !isTerminal) {
-    WolRelay.autoWakeForPeer(id);
-  }
   final oldId = id;
   id = await bind.mainHandleRelayId(id: id);
+  // Custom build: 中継が「止まっている」と言う接続先は起こし、RustDesk が
+  // 使えるようになるまで待ってから接続する。稼働中、中継が知らない、中継に
+  // 届かないときは何も出さずにそのまま進む。ファイル転送でも PC は要るので
+  // 対象に含める。待つのをやめたら接続しない。
+  if (isMobile && !isViewCamera && !isTerminal) {
+    if (!await WolRelay.wakeAndWaitForPeer(id)) return;
+  }
   forceRelay = id != oldId || forceRelay;
   assert(!(isFileTransfer && isTcpTunneling && isRDP),
       "more than one connect type");
